@@ -11,13 +11,12 @@ The answer is a unique token generated out of user, password and random informat
 `TOKN10|u8:<512 bit hash of token>`.  
 The token can be generated only once for a given user. If the same user tries to generate a token again with another password hash the command is rejected. If the user sends the same username and password hash combination as before the token once generated is returned.
 
-For all later operations the token is used.
+For all later operations the token is used. The token should be saved by the client and used for all operations.
 
-A token can be received all 10 minutes (initially or by removal and reinitialization) from the client to avoid flooding the database. The client is identified by the ip address. If the timeout is is underrun the error is returend:  
+A token can be created all 15 minutes (initially or by removal and recreation) from the client to avoid flooding the database. The client is identified by the ip address. If the timeout is is underrun the error is returend:  
 Error timeout underrun: `STAT10|002`.
 
-The server allows only a certain command queue depth at once to avoid flooding the memory. The command queue depth is to deep the error is returned:  
-Error too much work at once: `STAT10|003`.
+The server allows only a certain command queue depth at once to avoid flooding the memory. If the command queue depth is too deep the stream is simply dropped instantly. It would be the same as if the connection gets broken.
 
 [[https://github.com/FlauschBert/scored/blob/master/concept/server_commands.png]]
 
@@ -40,4 +39,4 @@ Success: `STAT10|000`.
 Error not found: `STAT10|001`.
 
 #### Data handling on the server
-The server saves both username and hash in a user table along with the generated token.
+The server saves both username and hash in a user table along with the generated token as primary key.
