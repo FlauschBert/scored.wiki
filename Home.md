@@ -1,2 +1,2 @@
 # Server commands
-![](concept/server_commands.png)
+[[https://github.com/FlauschBert/repository/scored/master/concept/server_commands.png]]
