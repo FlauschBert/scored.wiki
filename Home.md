@@ -39,4 +39,4 @@ Success: `STAT10|000`.
 Error not found: `STAT10|001`.
 
 #### Data handling on the server
-The server saves both username and hash in a user table along with the generated token as primary key.
+The server saves both username and password hash in a user table along with the generated token as primary key.
