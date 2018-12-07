@@ -34,7 +34,8 @@ This has to be done with the `LIST10` command:
 This returns a list of all game information:  
 `u32:<number_of_games>|`  
 `u8:<512 bit hash of token>|u8:<highscore_type>|u8:<length in bytes>|u8:<game_name>|u32:<table_number>|u8:<8 chars of game table name>|`  
-`...`.
+`...`.  
+So this can be either `0` if no games exist yet or any number of games followed by the specific game information.
 
 # Communication between client and server
 All communication between the two is done via TCP/IP. The information (commands) has to be sent symmetrically encrypted with a secret session key negotiated with Diffie-Hellmann key exchange which is also part of the TweetNaCl library.
