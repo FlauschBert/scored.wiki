@@ -38,7 +38,7 @@ If the client wants to change the password of a user the command `RETH10` has to
 `RETH10|u8:<512 bit hash of token>|u8:<512 bit hash of new password>`.  
 The answer is a new unique token generated and returned as above in case of success.  
 In case of an error the status is returned:  
-Error not found: `STAT10|001`.
+Error token not found: `STAT10|001`.
 
 #### Removal of user and all connected information
 If the client wants to remove a user it has to send the `REMV10` command:  
@@ -47,7 +47,7 @@ If the client wants to remove a user it has to send the `REMV10` command:
 
 The answer is a status command `STAT10`:  
 Success: `STAT10|000`.  
-Error not found: `STAT10|001`.
+Error token not found: `STAT10|001`.
 
 #### Data handling on the server
 The server saves both username and password hash in a user table along with the generated token as primary key. Additionally ip address and last authentication timestamp is saved per token.
