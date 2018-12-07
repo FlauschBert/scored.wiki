@@ -84,5 +84,5 @@ Error token not found: `STAT10|001`.
 #### Data handling on the server
 The server saves both username and password hash in a user table along with the generated token as primary key. Additionally IP address and last authentication timestamp is saved per token.
 
-## Managing the high score information
+## Managing high score information
 
