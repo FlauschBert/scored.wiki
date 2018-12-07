@@ -12,12 +12,21 @@ All communication between the two is done via TCP/IP. The information is sent no
 
 ## Managing games with the command line tool
 ### Add a game
-This has to be done with the `GAME` command:  
+This has to be done with the `GAME10` command:  
 `GAME10|u8:<highscore_type>|u8:<length in bytes>|u8:<game_name>`.  
 It returns a token referencing the added (or existing) game:  
 `TOKN10|u8:<512 bit hash of token>`.  
 It adds a game entry into the game table of the database of the server consisting of the name of the game, the type of high score (number:0 or time:1), the generated token and the name of the table holding the high score information per user.  
-The maximum length of the name of the game is 256 bytes.
+The maximum length of the name of the game is 256 bytes. Longer names are cut off.
+
+### Remove a game
+This has to be done with the `REMV10` command:  
+`REMV10|u8:<512 bit hash of token>`.  
+**In this case all information connected to the game is dropped too**.
+
+The answer is a status command `STAT10`:  
+Success: `STAT10|000`.  
+Error token not found: `STAT10|001`.
 
 # Communication between client and server
 All communication between the two is done via TCP/IP. The information (commands) has to be sent symmetrically encrypted with a secret session key negotiated with Diffie-Hellmann key exchange which is also part of the TweetNaCl library.
@@ -38,7 +47,7 @@ The answer is a unique token generated out of user, password and random informat
 The token can be generated only once for a given user. If the user sends the same username and password hash combination as before the token once generated is returned again.  
 If the same user tries to generate a token again with another password hash the command is rejected with the error:  
 `STAT10|003`.  
-The maximum length of the name of the username is 256 bytes.
+The maximum length of the name of the username is 256 bytes. Longer names are cut off.
 
 For all later operations the token is used. The token should be saved by the client and used for all operations.
 
