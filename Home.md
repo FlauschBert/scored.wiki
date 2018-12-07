@@ -16,17 +16,25 @@ This has to be done with the `GAME10` command:
 `GAME10|u8:<highscore_type>|u8:<length in bytes>|u8:<game_name>`.  
 It returns a token referencing the added (or existing) game:  
 `TOKN10|u8:<512 bit hash of token>`.  
-It adds a game entry into the game table of the database of the server consisting of the name of the game, the type of high score (number:0 or time:1), the generated token and the name of the table holding the high score information per user.  
+It adds a unique game entry into the game table of the database of the server consisting of the name of the game, the type of high score (number:0 or time:1), the generated token and the name of the table holding the high score information per user. The table name is in the form `u32:<table_number>|-|<first 8 bytes of game_name padded with #>`.  
 The maximum length of the name of the game is 256 bytes. Longer names are cut off.
 
 ### Remove a game
-This has to be done with the `REMV10` command:  
-`REMV10|u8:<512 bit hash of token>`.  
+This has to be done with the `RVGA10` command:  
+`RVGA10|u8:<512 bit hash of token>`.  
 **In this case all information connected to the game is dropped too**.
 
 The answer is a status command `STAT10`:  
 Success: `STAT10|000`.  
 Error token not found: `STAT10|001`.
+
+### List games
+This has to be done with the `LIST10` command:  
+`LIST10|GAME`.  
+This returns a list of all game information:  
+`u32:<number_of_games>|`  
+`u8:<512 bit hash of token>|u8:<highscore_type>|u8:<length in bytes>|u8:<game_name>|u32:<table_number>|u8:<8 chars of game table name>|`  
+`...`.
 
 # Communication between client and server
 All communication between the two is done via TCP/IP. The information (commands) has to be sent symmetrically encrypted with a secret session key negotiated with Diffie-Hellmann key exchange which is also part of the TweetNaCl library.
@@ -64,8 +72,8 @@ In case of an error the status is returned:
 Error token not found: `STAT10|001`.
 
 #### Removal of user and all connected information
-If the client wants to remove a user it has to send the `REMV10` command:  
-`REMV10|u8:<512 bit hash of token>`.  
+If the client wants to remove a user it has to send the `RVUR10` command:  
+`RVUR10|u8:<512 bit hash of token>`.  
 **In this case all information connected to the user is dropped too**.
 
 The answer is a status command `STAT10`:  
