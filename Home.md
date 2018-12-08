@@ -16,7 +16,7 @@ This has to be done with the `GAME10` command:
 `GAME10|u8:<highscore_type>|u8:<length in bytes>|u8:<game_name>`.  
 It returns a token referencing the added (or existing) game:  
 `TOKN10|u8:<512 bit hash of token>`.  
-It adds a unique game entry into the game table of the database of the server consisting of the name of the game, the type of high score (number:0 or time:1), the generated token and the name of the table holding the high score information per user. The table name is in the form `u32:<table_number>|-|<first 8 bytes of game_name padded with #>`.  
+It adds a unique game entry into the game table of the database of the server consisting of the name of the game, the type of high score (number:0 or time:1), the generated token and the name of the table holding the high score information per user. The table name is in the form `u32:<table_number>|-|<first 16 bytes of game_name padded with #>`.  
 The maximum length of the name of the game is 256 bytes. Longer names are cut off.
 
 ### Remove a game
@@ -33,7 +33,7 @@ This has to be done with the `LIST10` command:
 `LIST10|GAME`.  
 This returns a list of all game information:  
 `u32:<number_of_games>|`  
-`u8:<512 bit hash of token>|u8:<highscore_type>|u8:<length in bytes>|u8:<game_name>|u32:<table_number>|u8:<8 chars of game table name>|`  
+`u8:<512 bit hash of token>|u8:<highscore_type>|u8:<length in bytes>|u8:<game_name>|u32:<table_number>|u8:<16 chars of game table name>|`  
 `...`.  
 So this can be either `0` if no games exist yet or any number of games followed by the specific game information.
 
